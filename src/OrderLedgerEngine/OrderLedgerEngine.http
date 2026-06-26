@@ -1,0 +1,23 @@
+@OrderLedgerEngine_HostAddress = http://localhost:5243
+
+GET {{OrderLedgerEngine_HostAddress}}/api/orders/1
+Accept: application/json
+
+###
+
+GET {{OrderLedgerEngine_HostAddress}}/api/orders?status=Pending&take=50
+Accept: application/json
+
+###
+
+PUT {{OrderLedgerEngine_HostAddress}}/api/orders/1/status
+Content-Type: application/json
+
+{
+	"status": "Shipped"
+}
+
+###
+
+GET {{OrderLedgerEngine_HostAddress}}/api/orders/audit-logs
+Accept: application/json

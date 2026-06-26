@@ -1,0 +1,13 @@
+# 📦 .NET Compilation Artifacts
+bin/
+obj/
+*.suo
+*.user
+.vs/
+
+# 🐋 Docker & Local Database Cache
+postgres_data/
+
+# 🔒 Operating System Files
+.DS_Store
+Thumbs.db

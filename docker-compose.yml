@@ -1,0 +1,38 @@
+services:
+  order-ledger-api:
+    build:
+      context: .
+      dockerfile: src/OrderLedgerEngine/Dockerfile
+    container_name: order_ledger_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__PostgresConnection: Host=postgres-db;Port=5432;Database=order_ledger;Username=ledger_admin;Password=SecurePassword123!
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: order_ledger_postgres
+    environment:
+      POSTGRES_USER: ledger_admin
+      POSTGRES_PASSWORD: SecurePassword123! # In production, protect this using AWS Secrets Manager
+      POSTGRES_DB: order_ledger
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger_admin -d order_ledger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
